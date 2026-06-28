@@ -2,242 +2,117 @@
 
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>CIVEHQ — Projects & Reports</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, 'Segoe UI', sans-serif; background: #F4F7FB; color: #1a1a2e; }
-    nav { background: linear-gradient(135deg,#0d1f3c,#1a3a6b); padding: 0 16px; display: flex; align-items: center; justify-content: space-between; height: 60px; position: sticky; top: 0; z-index: 999; box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
-    .logo { display: flex; align-items: center; gap: 8px; }
-    .logo-icon { background: linear-gradient(135deg,#2b6cb0,#38a169); border-radius: 7px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; font-size: 12px; }
-    .logo-text { color: #fff; font-weight: 800; font-size: 16px; }
-    .logo-text span { color: #4da6ff; }
-    .nav-links { display: flex; gap: 2px; }
-    .nav-links a { color: #9ab3d4; padding: 7px 9px; border-radius: 6px; font-weight: 600; font-size: 12px; text-decoration: none; cursor: pointer; }
-    .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
-    .page { display: none; }
-    .page.active { display: block; }
-    .hero { background: linear-gradient(145deg,#0d1f3c 0%,#1a3a6b 55%,#0f3d2e 100%); padding: 60px 20px 70px; text-align: center; }
-    .hero-badge { display: inline-block; background: rgba(56,161,105,0.15); border: 1px solid rgba(56,161,105,0.4); border-radius: 20px; padding: 4px 14px; color: #68d391; font-size: 12px; font-weight: 700; margin-bottom: 18px; }
-    .hero h1 { color: #fff; font-size: 34px; font-weight: 900; margin-bottom: 14px; line-height: 1.2; }
-    .grad { background: linear-gradient(90deg,#4da6ff,#68d391); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .hero p { color: #9ab3d4; font-size: 15px; max-width: 420px; margin: 0 auto 28px; line-height: 1.6; }
-    .hero-btns { display: flex; flex-direction: column; gap: 10px; max-width: 280px; margin: 0 auto; }
-    .btn-blue { background: linear-gradient(135deg,#2b6cb0,#38a169); color: #fff; padding: 14px 20px; border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; display: block; text-align: center; cursor: pointer; border: none; font-family: inherit; width: 100%; }
-    .btn-green { background: #25D366; color: #fff; padding: 14px 20px; border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; display: block; text-align: center; }
-    .tagline-bar { background: #fff; padding: 18px; text-align: center; border-bottom: 1px solid #e2eaf4; }
-    .tagline-bar span { font-size: 19px; font-weight: 900; background: linear-gradient(135deg,#2b6cb0,#38a169); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .section { padding: 32px 16px; max-width: 860px; margin: 0 auto; }
-    .section-title { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
-    .section-sub { color: #6b7a99; font-size: 13px; margin-bottom: 24px; }
-    .year-label { font-weight: 800; font-size: 11px; color: #2b6cb0; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; border-left: 3px solid #38a169; padding-left: 10px; margin-top: 24px; }
-    .course-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
-    @media(min-width:600px){ .course-grid { grid-template-columns: repeat(3,1fr); } }
-    .card { background: #fff; border-radius: 10px; padding: 14px; border: 1.5px solid #e2eaf4; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; flex-wrap: wrap; }
-    .card-code { font-weight: 800; font-size: 14px; color: #0d1f3c; }
-    .badge { font-size: 9px; font-weight: 700; border-radius: 4px; padding: 2px 6px; }
-    .btn-order { background: linear-gradient(135deg,#0d1f3c,#1a3a6b); color: #fff; border: none; padding: 10px; border-radius: 7px; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; font-family: inherit; display: block; text-align: center; text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: rgba(0,0,0,0); }
-    .step { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 12px; display: flex; gap: 14px; align-items: flex-start; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid #e2eaf4; }
-    .step-n { min-width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(135deg,#0d1f3c,#2b6cb0); color: #fff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
-    .step h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-    .step p { color: #6b7a99; font-size: 13px; line-height: 1.5; }
-    .order-wrap { max-width: 520px; margin: 0 auto; padding: 24px 16px; }
-    .back-btn { background: none; border: none; color: #2b6cb0; font-size: 13px; font-weight: 700; cursor: pointer; padding: 0; margin-bottom: 16px; display: block; font-family: inherit; touch-action: manipulation; }
-    .order-card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e2eaf4; }
-    .course-header { background: linear-gradient(135deg,#0d1f3c,#1a3a6b); border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; }
-    .lbl { color: #9ab3d4; font-size: 10px; font-weight: 700; margin-bottom: 2px; }
-    .cde { color: #fff; font-weight: 800; font-size: 17px; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 3px; color: #1a2a4a; }
-    .hint { color: #9ab3d4; font-size: 11px; margin-bottom: 5px; }
-    .field input, .field textarea { width: 100%; border: 1.5px solid #d0ddef; border-radius: 7px; padding: 10px 12px; font-size: 14px; color: #1a2a4a; background: #fafcff; font-family: inherit; outline: none; -webkit-appearance: none; }
-    .field textarea { min-height: 72px; resize: vertical; }
-    .wa-note { background: #f0fff4; border: 1px solid #9ae6b4; border-radius: 8px; padding: 11px 13px; margin-bottom: 14px; font-size: 13px; color: #276749; }
-    .btn-wa { width: 100%; background: #25D366; color: #fff; border: none; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit; touch-action: manipulation; }
-    .success { background: #fff; border-radius: 14px; padding: 36px 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-    .success .ic { font-size: 44px; margin-bottom: 12px; }
-    .success h2 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
-    .success p { color: #6b7a99; font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
-    footer { background: #0d1f3c; color: #6b88b0; padding: 20px; text-align: center; font-size: 13px; margin-top: 40px; }
-    footer .fn { color: #4da6ff; font-weight: 800; }
-    footer .fl { color: #fff; font-weight: 800; }
-    footer a { color: #25D366; font-weight: 600; text-decoration: none; display: block; margin-top: 6px; }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:-apple-system,'Segoe UI',sans-serif;background:#F4F7FB;color:#1a1a2e;}
+    nav{background:linear-gradient(135deg,#0d1f3c,#1a3a6b);padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:999;box-shadow:0 2px 12px rgba(0,0,0,0.3);}
+    .logo{display:flex;align-items:center;gap:8px;}
+    .logo-icon{background:linear-gradient(135deg,#2b6cb0,#38a169);border-radius:7px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:12px;}
+    .logo-text{color:#fff;font-weight:800;font-size:16px;}
+    .logo-text span{color:#4da6ff;}
+    .nav-links{display:flex;gap:4px;}
+    .nav-links a{color:#9ab3d4;padding:7px 9px;border-radius:6px;font-weight:600;font-size:12px;text-decoration:none;}
+    .hero{background:linear-gradient(145deg,#0d1f3c 0%,#1a3a6b 55%,#0f3d2e 100%);padding:60px 20px 70px;text-align:center;}
+    .hero-badge{display:inline-block;background:rgba(56,161,105,0.15);border:1px solid rgba(56,161,105,0.4);border-radius:20px;padding:4px 14px;color:#68d391;font-size:12px;font-weight:700;margin-bottom:18px;}
+    .hero h1{color:#fff;font-size:34px;font-weight:900;margin-bottom:14px;line-height:1.2;}
+    .grad{background:linear-gradient(90deg,#4da6ff,#68d391);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .hero p{color:#9ab3d4;font-size:15px;max-width:420px;margin:0 auto 28px;line-height:1.6;}
+    .hero-btns{display:flex;flex-direction:column;gap:10px;max-width:280px;margin:0 auto;}
+    .btn-blue{background:linear-gradient(135deg,#2b6cb0,#38a169);color:#fff;padding:14px 20px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;display:block;text-align:center;}
+    .btn-green{background:#25D366;color:#fff;padding:14px 20px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;display:block;text-align:center;}
+    .tagline-bar{background:#fff;padding:18px;text-align:center;border-bottom:1px solid #e2eaf4;}
+    .tagline-bar span{font-size:19px;font-weight:900;background:linear-gradient(135deg,#2b6cb0,#38a169);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .section{padding:32px 16px;max-width:860px;margin:0 auto;}
+    .section-title{font-size:22px;font-weight:800;margin-bottom:4px;}
+    .section-sub{color:#6b7a99;font-size:13px;margin-bottom:24px;}
+    .year-label{font-weight:800;font-size:11px;color:#2b6cb0;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;border-left:3px solid #38a169;padding-left:10px;margin-top:24px;}
+    .course-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+    @media(min-width:600px){.course-grid{grid-template-columns:repeat(3,1fr);}}
+    .card{background:#fff;border-radius:10px;padding:14px;border:1.5px solid #e2eaf4;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+    .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:4px;flex-wrap:wrap;}
+    .card-code{font-weight:800;font-size:14px;color:#0d1f3c;}
+    .badge{font-size:9px;font-weight:700;border-radius:4px;padding:2px 6px;}
+    .btn-order{background:linear-gradient(135deg,#0d1f3c,#1a3a6b);color:#fff;padding:10px;border-radius:7px;font-weight:700;font-size:13px;width:100%;display:block;text-align:center;text-decoration:none;}
+    .divider{height:4px;background:linear-gradient(90deg,#0d1f3c,#2b6cb0,#38a169);margin:40px 0 0;}
+    .how-section{background:#fff;padding:32px 16px;}
+    .how-inner{max-width:620px;margin:0 auto;}
+    .step{border-radius:12px;padding:18px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 2px 8px rgba(0,0,0,0.05);border:1px solid #e2eaf4;}
+    .step-n{min-width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#0d1f3c,#2b6cb0);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
+    .step h3{font-size:14px;font-weight:700;margin-bottom:4px;}
+    .step p{color:#6b7a99;font-size:13px;line-height:1.5;}
+    footer{background:#0d1f3c;color:#6b88b0;padding:20px;text-align:center;font-size:13px;margin-top:0;}
+    footer .fn{color:#4da6ff;font-weight:800;}
+    footer .fl{color:#fff;font-weight:800;}
+    footer a{color:#25D366;font-weight:600;text-decoration:none;display:block;margin-top:6px;}
   </style>
 </head>
 <body>
-
 <nav>
-  <div class="logo">
-    <div class="logo-icon">CH</div>
-    <div class="logo-text"><span>CIVE</span>HQ</div>
-  </div>
+  <div class="logo"><div class="logo-icon">CH</div><div class="logo-text"><span>CIVE</span>HQ</div></div>
   <div class="nav-links">
-    <a id="nav-home" class="active" href="javascript:void(0)">Home</a>
-    <a id="nav-courses" href="javascript:void(0)">Courses</a>
-    <a id="nav-how" href="javascript:void(0)">How It Works</a>
+    <a href="#courses">Courses</a>
+    <a href="#how">How It Works</a>
   </div>
 </nav>
 
-<div id="page-home" class="page active">
-  <div class="hero">
-    <div class="hero-badge">✦ CIVE Courses Assistance</div>
-    <h1>Projects &amp; Reports<br><span class="grad">Done Right</span></h1>
-    <p>Professional assistance for your CIVE courses projects and reports — delivered on time, guaranteed.</p>
-    <div class="hero-btns">
-      <a href="javascript:void(0)" id="btn-browse" class="btn-blue">Browse Courses →</a>
-      <a href="https://wa.me/96179396809" class="btn-green" target="_blank">💬 WhatsApp Us</a>
-    </div>
+<div class="hero">
+  <div class="hero-badge">✦ CIVE Courses Assistance</div>
+  <h1>Projects &amp; Reports<br><span class="grad">Done Right</span></h1>
+  <p>Professional assistance for your CIVE courses projects and reports — delivered on time, guaranteed.</p>
+  <div class="hero-btns">
+    <a href="#courses" class="btn-blue">Browse Courses →</a>
+    <a href="https://wa.me/96179396809" class="btn-green" target="_blank">💬 WhatsApp Us</a>
   </div>
-  <div class="tagline-bar"><span>All CIVE Courses, One Place</span></div>
-  <div class="section">
-    <div class="section-title">Available Courses</div>
-    <div class="section-sub">All year levels covered. Tap a course to order.</div>
-    <div class="year-label">E1 — First Year</div>
-    <div class="course-grid">
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 201</span><span class="badge" style="background:#f3e8ff;color:#6b46c1">AutoCad &amp; Revit</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 201" data-type="AutoCad & Revit">Order →</a></div>
-    </div>
-    <div class="year-label">E2 — Second Year</div>
-    <div class="course-grid">
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 301</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 301" data-type="Project">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 330</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 330" data-type="Project">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 370</span><span class="badge" style="background:#e6f4ea;color:#276749">Projects &amp; Reports</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 370" data-type="Projects & Reports">Order →</a></div>
-    </div>
-    <div class="year-label">E3 / E4 — Third &amp; Fourth Year</div>
-    <div class="course-grid">
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 422</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 422" data-type="Project">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 423</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 423" data-type="Project">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 430</span><span class="badge" style="background:#fef3e2;color:#b7791f">Reports</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 430" data-type="Reports">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 440</span><span class="badge" style="background:#e6f4ea;color:#276749">Project &amp; Reports</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 440" data-type="Project & Reports">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 451</span><span class="badge" style="background:#ffe4e8;color:#c53030">Presentations</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 451" data-type="Presentations">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 460</span><span class="badge" style="background:#fef3e2;color:#b7791f">Reports</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 460" data-type="Reports">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 461</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Projects</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 461" data-type="Projects">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 550</span><span class="badge" style="background:#e6f4ea;color:#276749">Project &amp; Reports</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 550" data-type="Project & Reports">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 555</span><span class="badge" style="background:#ffe4e8;color:#c53030">Presentations</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 555" data-type="Presentations">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 629</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 629" data-type="Project">Order →</a></div>
-    </div>
-  </div>
-  <footer><div><span class="fn">CIVE</span><span class="fl">HQ</span> · Projects &amp; Reports</div><a href="https://wa.me/96179396809" target="_blank">WhatsApp: +961 79 396 809</a></footer>
 </div>
 
-<div id="page-courses" class="page">
-  <div class="section">
-    <div class="section-title">All Courses</div>
-    <div class="section-sub">Tap a course to place your order via WhatsApp.</div>
-    <div class="year-label">E1 — First Year</div>
-    <div class="course-grid">
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 201</span><span class="badge" style="background:#f3e8ff;color:#6b46c1">AutoCad &amp; Revit</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 201" data-type="AutoCad & Revit">Order →</a></div>
-    </div>
-    <div class="year-label">E2 — Second Year</div>
-    <div class="course-grid">
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 301</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 301" data-type="Project">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 330</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 330" data-type="Project">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 370</span><span class="badge" style="background:#e6f4ea;color:#276749">Projects &amp; Reports</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 370" data-type="Projects & Reports">Order →</a></div>
-    </div>
-    <div class="year-label">E3 / E4 — Third &amp; Fourth Year</div>
-    <div class="course-grid">
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 422</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 422" data-type="Project">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 423</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 423" data-type="Project">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 430</span><span class="badge" style="background:#fef3e2;color:#b7791f">Reports</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 430" data-type="Reports">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 440</span><span class="badge" style="background:#e6f4ea;color:#276749">Project &amp; Reports</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 440" data-type="Project & Reports">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 451</span><span class="badge" style="background:#ffe4e8;color:#c53030">Presentations</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 451" data-type="Presentations">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 460</span><span class="badge" style="background:#fef3e2;color:#b7791f">Reports</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 460" data-type="Reports">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 461</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Projects</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 461" data-type="Projects">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 550</span><span class="badge" style="background:#e6f4ea;color:#276749">Project &amp; Reports</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 550" data-type="Project & Reports">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 555</span><span class="badge" style="background:#ffe4e8;color:#c53030">Presentations</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 555" data-type="Presentations">Order →</a></div>
-      <div class="card"><div class="card-top"><span class="card-code">CIVE 629</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="javascript:void(0)" class="btn-order" data-code="CIVE 629" data-type="Project">Order →</a></div>
-    </div>
+<div class="tagline-bar"><span>All CIVE Courses, One Place</span></div>
+
+<div class="section" id="courses">
+  <div class="section-title">All Courses</div>
+  <div class="section-sub">Tap a course to place your order.</div>
+
+  <div class="year-label">E1 — First Year</div>
+  <div class="course-grid">
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 201</span><span class="badge" style="background:#f3e8ff;color:#6b46c1">AutoCad &amp; Revit</span></div><a href="order.html?code=CIVE+201&type=AutoCad+%26+Revit" class="btn-order">Order →</a></div>
   </div>
-  <footer><div><span class="fn">CIVE</span><span class="fl">HQ</span> · Projects &amp; Reports</div><a href="https://wa.me/96179396809" target="_blank">WhatsApp: +961 79 396 809</a></footer>
+
+  <div class="year-label">E2 — Second Year</div>
+  <div class="course-grid">
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 301</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="order.html?code=CIVE+301&type=Project" class="btn-order">Order →</a></div>
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 330</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="order.html?code=CIVE+330&type=Project" class="btn-order">Order →</a></div>
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 370</span><span class="badge" style="background:#e6f4ea;color:#276749">Projects &amp; Reports</span></div><a href="order.html?code=CIVE+370&type=Projects+%26+Reports" class="btn-order">Order →</a></div>
+  </div>
+
+  <div class="year-label">E3 / E4 — Third &amp; Fourth Year</div>
+  <div class="course-grid">
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 422</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="order.html?code=CIVE+422&type=Project" class="btn-order">Order →</a></div>
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 423</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="order.html?code=CIVE+423&type=Project" class="btn-order">Order →</a></div>
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 430</span><span class="badge" style="background:#fef3e2;color:#b7791f">Reports</span></div><a href="order.html?code=CIVE+430&type=Reports" class="btn-order">Order →</a></div>
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 440</span><span class="badge" style="background:#e6f4ea;color:#276749">Project &amp; Reports</span></div><a href="order.html?code=CIVE+440&type=Project+%26+Reports" class="btn-order">Order →</a></div>
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 451</span><span class="badge" style="background:#ffe4e8;color:#c53030">Presentations</span></div><a href="order.html?code=CIVE+451&type=Presentations" class="btn-order">Order →</a></div>
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 460</span><span class="badge" style="background:#fef3e2;color:#b7791f">Reports</span></div><a href="order.html?code=CIVE+460&type=Reports" class="btn-order">Order →</a></div>
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 461</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Projects</span></div><a href="order.html?code=CIVE+461&type=Projects" class="btn-order">Order →</a></div>
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 550</span><span class="badge" style="background:#e6f4ea;color:#276749">Project &amp; Reports</span></div><a href="order.html?code=CIVE+550&type=Project+%26+Reports" class="btn-order">Order →</a></div>
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 555</span><span class="badge" style="background:#ffe4e8;color:#c53030">Presentations</span></div><a href="order.html?code=CIVE+555&type=Presentations" class="btn-order">Order →</a></div>
+    <div class="card"><div class="card-top"><span class="card-code">CIVE 629</span><span class="badge" style="background:#e8f0fe;color:#2b6cb0">Project</span></div><a href="order.html?code=CIVE+629&type=Project" class="btn-order">Order →</a></div>
+  </div>
 </div>
 
-<div id="page-how" class="page">
-  <div class="section" style="max-width:620px">
+<div class="divider"></div>
+<div class="how-section" id="how">
+  <div class="how-inner">
     <div class="section-title">How It Works</div>
-    <div class="section-sub">Simple 4-step process from order to delivery.</div>
+    <div class="section-sub" style="margin-bottom:20px;">Simple 4-step process from order to delivery.</div>
     <div class="step"><div class="step-n">01</div><div><h3>Pick Your Course</h3><p>Browse the catalog and tap Order on the course you need help with.</p></div></div>
     <div class="step"><div class="step-n">02</div><div><h3>Fill in Your Details</h3><p>Enter your group names, deadline, and any special instructions.</p></div></div>
     <div class="step"><div class="step-n">03</div><div><h3>Send via WhatsApp</h3><p>Your order details open automatically in WhatsApp. We will confirm and quote you.</p></div></div>
     <div class="step"><div class="step-n">04</div><div><h3>Make Payment</h3><p>Once we confirm the price, send your payment and we will get started right away.</p></div></div>
   </div>
-  <footer><div><span class="fn">CIVE</span><span class="fl">HQ</span> · Projects &amp; Reports</div><a href="https://wa.me/96179396809" target="_blank">WhatsApp: +961 79 396 809</a></footer>
 </div>
 
-<div id="page-order" class="page">
-  <div class="order-wrap">
-    <a href="javascript:void(0)" id="back-btn" style="color:#2b6cb0;font-size:13px;font-weight:700;display:block;margin-bottom:16px;text-decoration:none;">← Back to Courses</a>
-    <div id="order-content"></div>
-  </div>
-</div>
-
-<script>
-var curCode = '';
-var curType = '';
-
-function showPage(name) {
-  var pages = document.querySelectorAll('.page');
-  for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
-  document.getElementById('page-' + name).classList.add('active');
-  var navs = ['home','courses','how'];
-  for (var i = 0; i < navs.length; i++) {
-    var el = document.getElementById('nav-' + navs[i]);
-    if (el) el.classList.toggle('active', navs[i] === name);
-  }
-  window.scrollTo(0, 0);
-}
-
-function showOrderForm() {
-  document.getElementById('order-content').innerHTML =
-    '<div class="order-card">' +
-      '<div class="course-header"><div class="lbl">SELECTED COURSE</div><div class="cde">' + curCode + ' — ' + curType + '</div></div>' +
-      '<h3 style="font-size:15px;font-weight:700;margin-bottom:16px">Order Details</h3>' +
-      '<div class="field"><label>Group Member Names *</label><div class="hint">Separate names with commas</div><textarea id="f-group" placeholder="e.g. John Smith, Maria Lopez"></textarea></div>' +
-
-```
-  '<div class="field"><label>Submission Deadline *</label><input type="datetime-local" id="f-deadline"></div>' +
-  '<div class="field"><label>Additional Notes</label><div class="hint">Professor instructions, requirements, etc.</div><textarea id="f-notes" placeholder="Any extra details..."></textarea></div>' +
-  '<div class="wa-note">Tapping below opens <strong>WhatsApp</strong> with your order details ready to send.</div>' +
-  '<a href="javascript:void(0)" id="btn-submit" class="btn-wa" style="display:block;text-align:center;text-decoration:none;padding:14px;background:#25D366;color:#fff;border-radius:8px;font-weight:700;font-size:15px;">💬 Send Order via WhatsApp</a>' +
-'</div>';
-```
-
-document.getElementById(‘btn-submit’).addEventListener(‘click’, submitOrder);
-}
-
-function submitOrder() {
-var group = document.getElementById(‘f-group’).value.trim();
-var deadline = document.getElementById(‘f-deadline’).value;
-var notes = document.getElementById(‘f-notes’).value.trim();
-if (!group || !deadline) { alert(‘Please fill in your group names and deadline.’); return; }
-var d = new Date(deadline);
-var fmt = d.toLocaleDateString(‘en-GB’,{day:‘2-digit’,month:‘short’,year:‘numeric’}) + ’ ’ + d.toLocaleTimeString(‘en-GB’,{hour:‘2-digit’,minute:‘2-digit’});
-var msg = ’Hi CIVEHQ!\n\nCourse: ’ + curCode + ’ - ’ + curType + ’\nGroup: ’ + group + ’\nDeadline: ’ + fmt;
-if (notes) msg += ’\nNotes: ’ + notes;
-msg += ‘\n\nPlease let me know the price and next steps.’;
-window.open(‘https://wa.me/96179396809?text=’ + encodeURIComponent(msg), ‘_blank’);
-document.getElementById(‘order-content’).innerHTML =
-‘<div class="success"><div class="ic">✅</div><h2>Sent to WhatsApp!</h2><p>Your order for <strong>’ + curCode + ‘</strong> has been sent.<br>We will reply shortly to confirm the price.</p>’ +
-‘<a href="javascript:void(0)" id="btn-another" class="btn-blue" style="display:inline-block;text-decoration:none;margin-top:8px;">Place Another Order</a></div>’;
-document.getElementById(‘btn-another’).addEventListener(‘click’, function(){ showPage(‘courses’); });
-}
-
-document.getElementById(‘nav-home’).addEventListener(‘click’, function(){ showPage(‘home’); });
-document.getElementById(‘nav-courses’).addEventListener(‘click’, function(){ showPage(‘courses’); });
-document.getElementById(‘nav-how’).addEventListener(‘click’, function(){ showPage(‘how’); });
-document.getElementById(‘btn-browse’).addEventListener(‘click’, function(){ showPage(‘courses’); });
-document.getElementById(‘back-btn’).addEventListener(‘click’, function(){ showPage(‘courses’); });
-
-var orderBtns = document.querySelectorAll(’.btn-order’);
-for (var i = 0; i < orderBtns.length; i++) {
-orderBtns[i].addEventListener(‘click’, function(e) {
-curCode = this.getAttribute(‘data-code’);
-curType = this.getAttribute(‘data-type’);
-showOrderForm();
-showPage(‘order’);
-});
-}
-</script>
-
+<footer><div><span class="fn">CIVE</span><span class="fl">HQ</span> · Projects &amp; Reports</div><a href="https://wa.me/96179396809" target="_blank">WhatsApp: +961 79 396 809</a></footer>
 </body>
 </html>
